@@ -2,3 +2,5 @@
 competitors/
 screenshots/
 .playwright-mcp/
+design/
+.DS_Store
