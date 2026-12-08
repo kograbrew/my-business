@@ -59,7 +59,13 @@ summary::-webkit-details-marker { display: none; }
 .hero p { font-size: 19px; line-height: 1.55; max-width: 34ch; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; }
 .logo { display: flex; justify-content: center; }
-.logo svg { width: min(100%, 280px); height: auto; display: block; overflow: visible; filter: drop-shadow(0 24px 40px rgba(10,25,20,.4)); }
+.logo-stack { position: relative; width: min(100%, 280px); }
+.logo-stack svg { width: 100%; height: auto; display: block; overflow: visible; }
+/* тінь тільки на нерухомому шарі: інакше браузер перераховує її на кожному кроці обертання напису */
+.logo-base { filter: drop-shadow(0 24px 40px rgba(10,25,20,.4)); }
+.logo-ring { position: absolute; inset: 0; }
+/* точне малювання без «прилипання» букв до пікселів: інакше повільний напис рухається ривками */
+.logo-ring text { text-rendering: geometricPrecision; }
 
 /* меню */
 .nav { position: sticky; top: 0; z-index: 10; background: var(--color-bg); box-shadow: 0 1px 0 var(--color-divider); padding: 13.2px var(--gutter); display: flex; align-items: center; gap: 17.6px; flex-wrap: wrap; row-gap: 8px; }

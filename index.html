@@ -28,12 +28,18 @@
       </div>
     </div>
     <div class="logo">
-      <svg id="logo" viewBox="0 0 195 248" role="img" aria-label="Логотип KOGRA, est. 2025">
-        <defs><path id="kogra-ring" d="M 19.5 124 A 78 104 0 1 1 175.5 124 A 78 104 0 1 1 19.5 124 A 78 104 0 1 1 175.5 124 A 78 104 0 1 1 19.5 124"></path></defs>
-        <path fill="#e2e0c9" fill-rule="evenodd" d="M 0 124 A 97.5 124 0 1 0 195 124 A 97.5 124 0 1 0 0 124 Z M 39 124 A 58.5 84 0 1 0 156 124 A 58.5 84 0 1 0 39 124 Z"></path>
-        <image href="images/kogra-runner.webp" x="37" y="38" width="122" height="172"></image>
-        <text fill="#223b24" font-family="'Cormorant Garamond', serif" font-weight="600" font-size="19" letter-spacing="0" dominant-baseline="central"><textPath href="#kogra-ring" textLength="575" lengthAdjust="spacing">KOGRA · EST. 2025 · KOGRA · EST. 2025 ·<animate attributeName="startOffset" from="0%" to="50%" dur="24s" repeatCount="indefinite"></animate></textPath></text>
-      </svg>
+      <div class="logo-stack">
+        <!-- нерухомий шар: кільце й бігун, з тінню -->
+        <svg class="logo-base" viewBox="0 0 195 248" role="img" aria-label="Логотип KOGRA, est. 2025">
+          <path fill="#e2e0c9" fill-rule="evenodd" d="M 0 124 A 97.5 124 0 1 0 195 124 A 97.5 124 0 1 0 0 124 Z M 39 124 A 58.5 84 0 1 0 156 124 A 58.5 84 0 1 0 39 124 Z"></path>
+          <image href="images/kogra-runner.webp" x="37" y="38" width="122" height="172"></image>
+        </svg>
+        <!-- окремий шар без фільтра: напис, що постійно обертається (навмисно не зупиняється) -->
+        <svg class="logo-ring" viewBox="0 0 195 248" aria-hidden="true">
+          <defs><path id="kogra-ring" d="M 19.5 124 A 78 104 0 1 1 175.5 124 A 78 104 0 1 1 19.5 124 A 78 104 0 1 1 175.5 124 A 78 104 0 1 1 19.5 124"></path></defs>
+          <text fill="#223b24" font-family="'Cormorant Garamond', serif" font-weight="600" font-size="19" letter-spacing="0" dominant-baseline="central"><textPath href="#kogra-ring" textLength="575" lengthAdjust="spacing">KOGRA · EST. 2025 · KOGRA · EST. 2025 ·<animate attributeName="startOffset" from="0%" to="50%" dur="24s" repeatCount="indefinite"></animate></textPath></text>
+        </svg>
+      </div>
     </div>
   </div>
 </section>

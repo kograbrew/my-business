@@ -52,8 +52,20 @@
 
   /* ---------- рух ---------- */
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var logo = $('#logo');
-  if (reduced && logo && logo.pauseAnimations) { logo.pauseAnimations(); logo.setCurrentTime(0); }
+  // напис навколо логотипа обертається завжди, навіть при «зменшити рух» (рішення власника).
+  // Рух рахуємо від часу на кожному кадрі замість вбудованої SVG-анімації: та на перезапуску
+  // кола раз на 24 с «спотикалась». Без скрипта лишається вбудована анімація.
+  var ringPath = $('.logo-ring textPath');
+  if (ringPath) {
+    var smil = ringPath.querySelector('animate');
+    if (smil) smil.parentNode.removeChild(smil);
+    var spinStart = performance.now();
+    (function spin(now) {
+      var turn = ((now - spinStart) / 24000) % 1;   // одне коло за 24 с
+      ringPath.setAttribute('startOffset', (turn * 50).toFixed(3) + '%');
+      requestAnimationFrame(spin);
+    })(spinStart);
+  }
   if (reduced) return;
 
   // поява блоків
