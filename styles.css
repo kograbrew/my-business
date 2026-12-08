@@ -21,10 +21,15 @@ a:hover { color: var(--color-accent-800); }
 summary::-webkit-details-marker { display: none; }
 
 /* кнопки */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-decoration: none; font-family: var(--font-body); font-weight: 700; font-size: 14px; line-height: 1.2; color: var(--color-text); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 8.8px 15.84px; transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(26,53,54,0.18); }
-.btn:active { transform: translateY(0); box-shadow: none; }
-.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-decoration: none; font-family: var(--font-body); font-weight: 700; font-size: 14px; line-height: 1.2; color: var(--color-text); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 8.8px 15.84px; position: relative; transition: transform 200ms ease; }
+/* тінь кнопки — окремий шар: анімуємо лише його прозорість, а не саму тінь */
+.btn::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 8px 20px rgba(26,53,54,0.18); opacity: 0; transition: opacity 200ms ease; pointer-events: none; }
+.btn:hover { transform: translateY(-2px); }
+.btn:hover::after { opacity: 1; }
+.btn:active { transform: translateY(0); }
+.btn:active::after { opacity: 0; }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn:disabled::after { opacity: 0; }
 .btn-primary { background: var(--color-accent); color: var(--color-bg); }
 .btn-primary:hover { background: var(--color-accent-600); color: var(--color-bg); }
 .btn-secondary { border-color: var(--color-divider); }
@@ -181,10 +186,21 @@ footer { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter) 40px; di
 footer .brand { font-family: var(--font-heading); color: var(--color-text); }
 
 /* рух */
-.tilt { transition: transform 400ms cubic-bezier(.2,.7,.2,1), box-shadow 300ms ease; }
+/* картки послуг і партнерів: при наведенні піднімаються, тінь проявляється прозорістю.
+   На комп'ютері з мишею script.js додає ще нахил за курсором. */
+.tilt { position: relative; transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
+.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 18px 40px rgba(26,53,54,0.18); opacity: 0; transition: opacity 300ms ease; pointer-events: none; }
+.flavor-photo.tilt { border-radius: 40px; }
+@media (hover: hover) {
+  .tilt:hover { transform: translateY(-4px); }
+  .tilt:hover::after { opacity: 1; }
+}
+
+/* «зменшити рух»: нічого не рухається, стани наведення лише міняють колір і тінь миттєво */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .btn:hover, .btn:active { transition: none; transform: none; }
+  .btn, .btn:hover, .btn:active, .tilt, .tilt:hover { transition: none; transform: none; }
+  .btn::after, .tilt::after, .faq summary i { transition: none; }
 }
 /* відхилення від макета: на вузьких екранах перемикач форми не вміщається в рядок */
 @media (max-width: 480px) {

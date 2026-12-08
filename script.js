@@ -71,14 +71,24 @@
     el.style.transition = 'opacity 500ms ease-out ' + d + 'ms, transform 500ms cubic-bezier(.2,.7,.2,1) ' + d + 'ms';
   });
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
+    var show = function (es, obs) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         e.target.style.opacity = '1'; e.target.style.transform = '';
-        io.unobserve(e.target);
+        obs.unobserve(e.target);
       });
-    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-    targets.forEach(function (p) { io.observe(p[0]); });
+    };
+    var io = new IntersectionObserver(show, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+    // футер стоїть у самому низу і ніколи не виходить вище нижніх 10% вікна, тому для нього без відступу
+    var ioEnd = new IntersectionObserver(show, { threshold: 0 });
+    targets.forEach(function (p) { (p[0].tagName === 'FOOTER' ? ioEnd : io).observe(p[0]); });
+    // після появи прибираємо тимчасовий перехід, щоб він не заважав станам наведення
+    targets.forEach(function (p) {
+      p[0].addEventListener('transitionend', function clean(ev) {
+        if (ev.propertyName !== 'opacity') return;
+        p[0].style.transition = ''; p[0].removeEventListener('transitionend', clean);
+      });
+    });
   } else {
     targets.forEach(function (p) { p[0].style.opacity = '1'; p[0].style.transform = ''; });
   }
@@ -92,19 +102,15 @@
   // нахил карток за курсором (тільки з мишею)
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     $$('.tilt').forEach(function (el) {
-      var lift = '0 18px 40px rgba(26,53,54,0.18)';
-      var base = getComputedStyle(el).boxShadow;
-      var baseOn = base && base !== 'none';
-      el.addEventListener('mouseenter', function () { el.style.boxShadow = baseOn ? base + ', ' + lift : lift; });
       el.addEventListener('mousemove', function (ev) {
         var r = el.getBoundingClientRect();
         var px = (ev.clientX - r.left) / r.width - 0.5, py = (ev.clientY - r.top) / r.height - 0.5;
-        el.style.transition = 'transform 120ms ease-out, box-shadow 300ms ease';
+        el.style.transition = 'transform 120ms ease-out';
         el.style.transform = 'perspective(900px) rotateX(' + (-py * 10).toFixed(2) + 'deg) rotateY(' + (px * 10).toFixed(2) + 'deg) translateY(-4px)';
       });
       el.addEventListener('mouseleave', function () {
-        el.style.transition = 'transform 400ms cubic-bezier(.2,.7,.2,1), box-shadow 300ms ease';
-        el.style.transform = ''; el.style.boxShadow = '';
+        el.style.transition = 'transform 400ms cubic-bezier(.2,.7,.2,1)';
+        el.style.transform = '';
       });
     });
   }
