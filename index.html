@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KOGRA — пауза, яка смакує</title>
+<title>KOGRA — комбуча для закладів</title>
 <meta name="description" content="KOGRA: м'яка комбуча в пляшці 0,33 л. Опт для закладів від 24 шт, роздріб від 6 пляшок. Київ, Харків, Берестин, Умань.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,20 +32,20 @@ a:hover { color: var(--color-accent-800); }
 summary::-webkit-details-marker { display: none; }
 
 /* кнопки */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-decoration: none; font-family: var(--font-body); font-weight: 700; font-size: 16px; line-height: 1.2; color: var(--color-text); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 14px 24px; transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-decoration: none; font-family: var(--font-body); font-weight: 700; font-size: 14px; line-height: 1.2; color: var(--color-text); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 8.8px 15.84px; transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(26,53,54,0.18); }
 .btn:active { transform: translateY(0); box-shadow: none; }
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
 .btn-primary { background: var(--color-accent); color: var(--color-bg); }
 .btn-primary:hover { background: var(--color-accent-600); color: var(--color-bg); }
-.btn-secondary { border-color: var(--color-divider); padding: 8px 18px; font-size: 15px; }
+.btn-secondary { border-color: var(--color-divider); }
 .btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
 .btn-ghost { color: var(--color-accent); }
 .btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); color: var(--color-accent); }
 .btn-icon { width: 44px; height: 44px; padding: 0; font-size: 20px; }
-.btn-light { background: #c0c99a; color: #1a3536; font-weight: 600; }
+.btn-light { background: #c0c99a; color: #1a3536; font-size: 16px; font-weight: 600; padding: 14px 26px; }
 .btn-light:hover { background: #e2e0c9; color: #1a3536; }
-.btn-outline-light { color: #e2e0c9; box-shadow: inset 0 0 0 2px #c0c99a; font-weight: 600; padding-inline: 22px; }
+.btn-outline-light { color: #e2e0c9; box-shadow: inset 0 0 0 2px #c0c99a; font-size: 16px; font-weight: 600; padding: 14px 22px; }
 .btn-outline-light:hover { background: rgba(192,201,154,.18); color: #e2e0c9; }
 
 .eyebrow { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700); }
@@ -66,11 +66,12 @@ summary::-webkit-details-marker { display: none; }
 .logo svg { width: min(100%, 280px); height: auto; display: block; overflow: visible; filter: drop-shadow(0 24px 40px rgba(10,25,20,.4)); }
 
 /* меню */
-.nav { position: sticky; top: 0; z-index: 10; background: var(--color-bg); box-shadow: 0 1px 0 var(--color-divider); padding: 14px var(--gutter); display: flex; align-items: center; gap: 18px; flex-wrap: wrap; row-gap: 8px; }
+.nav { position: sticky; top: 0; z-index: 10; background: var(--color-bg); box-shadow: 0 1px 0 var(--color-divider); padding: 13.2px var(--gutter); display: flex; align-items: center; gap: 17.6px; flex-wrap: wrap; row-gap: 8px; }
 .nav-brand { font-family: var(--font-heading); font-size: 24px; letter-spacing: .02em; }
 .nav-links { display: flex; gap: 20px; flex: 1; flex-wrap: wrap; font-size: 15px; }
 .nav-links a { color: var(--color-text); text-decoration: none; }
 .nav-links a:hover { color: var(--color-accent-700); }
+.nav-phone { font-weight: 600; white-space: nowrap; }
 
 main { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
 section { scroll-margin-top: 80px; }
@@ -107,6 +108,8 @@ section { scroll-margin-top: 80px; }
 .tasting h3 { font-size: clamp(28px, 3vw, 38px); line-height: 1.1; }
 .tasting p { font-size: 16px; line-height: 1.55; max-width: 52ch; }
 .tasting .bonus { color: var(--color-accent-800); font-weight: 600; }
+.tasting .btn-primary { font-size: 16px; font-weight: 600; padding: 14px 26px; }
+.tasting .btn-ghost { font-size: 16px; padding: 14px 22px; }
 
 /* партнерства */
 .partners { margin: clamp(24px, 4vw, 48px) 0; padding: clamp(36px, 6vw, 80px) clamp(20px, 5vw, 64px); background: #1a3536; color: #e2e0c9; border-radius: 56px 56px 56px 200px; display: flex; flex-direction: column; gap: clamp(32px, 4vw, 56px); }
@@ -143,7 +146,7 @@ section { scroll-margin-top: 80px; }
 .apply { padding: clamp(24px, 4vw, 48px) 0 clamp(56px, 8vw, 104px); }
 .apply-box { background: #1a3536; color: #e2e0c9; border-radius: 56px 56px 200px 56px; padding: clamp(28px, 5vw, 72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(28px, 4vw, 64px); }
 .apply-text { display: flex; flex-direction: column; gap: 18px; }
-.apply h2 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.08; }
+.apply h2 { font-size: clamp(28px, 4.4vw, 54px); line-height: 1.08; } /* мінімум 28px, а не 34px: «дегустаційний» не вміщалось на 360px */
 .apply-text p { font-size: 17px; line-height: 1.55; max-width: 40ch; }
 .apply-text .small { font-size: 15px; color: #c0c99a; }
 form { display: flex; flex-direction: column; gap: 16px; }
@@ -154,7 +157,7 @@ form { display: flex; flex-direction: column; gap: 16px; }
 .field span { font-size: 14px; font-weight: 600; }
 .input { width: 100%; min-height: 48px; padding: 6px 14px; font: inherit; font-size: 16px; color: var(--color-text); caret-color: var(--color-accent); background: var(--color-bg); border: 1px solid var(--color-divider); border-radius: 999px; }
 .input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
-select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231a3536' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23201e1d' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
 .qty { background: var(--color-bg); color: var(--color-text); border-radius: 32px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; }
 .qty[hidden] { display: none; }
 .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -164,7 +167,7 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
 .qty-sum { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 6px; font-size: 16px; }
 .qty-sum strong:last-child { font-size: 18px; }
 .qty-note { font-size: 14px; }
-.submit { align-self: flex-start; padding-inline: 28px; }
+.submit { align-self: flex-start; padding: 14px 28px; }
 .done { background: var(--color-bg); color: var(--color-text); border-radius: 40px; padding: 36px; display: flex; flex-direction: column; gap: 12px; align-self: start; }
 .done[hidden], form[hidden] { display: none; }
 .done h3 { font-size: 32px; }
@@ -179,6 +182,7 @@ footer .brand { font-family: var(--font-heading); color: var(--color-text); }
   html { scroll-behavior: auto; }
   .btn, .btn:hover, .btn:active { transition: none; transform: none; }
 }
+/* відхилення від макета: на вузьких екранах перемикач форми не вміщається в рядок */
 @media (max-width: 480px) {
   .switch { flex-direction: column; border-radius: 28px; }
 }
@@ -192,11 +196,11 @@ footer .brand { font-family: var(--font-heading); color: var(--color-text); }
   <div class="hero-grid">
     <div class="hero-text">
       <h1>
-        <span>Пауза.</span>
-        <span>Ковток.</span>
-        <span class="pill">Насолода.</span>
+        <span>Комбуча,</span>
+        <span>яка не</span>
+        <span class="pill">б'є в ніс.</span>
       </h1>
-      <p>Kogra — крафтовий продукт локального виробництва в Україні. Ми продаємо не напій, а емоцію спокою та ментального розвантаження.</p>
+      <p>Спробуйте три смаки у своєму закладі безкоштовно. Дегустаційний набір: 3 пляшки по 0,33 л, по одній кожного смаку. У Києві привеземо самі.</p>
       <div class="row">
         <a href="#zayavka" class="btn btn-light" data-mode="tasting">Замовити дегустаційний набір</a>
         <a href="#zayavka" class="btn btn-outline-light" data-mode="wholesale">Зробити оптове замовлення</a>
@@ -221,7 +225,7 @@ footer .brand { font-family: var(--font-heading); color: var(--color-text); }
     <a href="#pytannia">Питання</a>
     <a href="#kontakty">Контакти</a>
   </div>
-  <a href="tel:+380970815124" class="btn btn-secondary">097 081 51 24</a>
+  <a href="tel:+380970815124" class="btn btn-secondary nav-phone">097 081 51 24</a>
 </nav>
 
 <main>
@@ -309,7 +313,7 @@ footer .brand { font-family: var(--font-heading); color: var(--color-text); }
       </article>
       <article class="partner tilt">
         <!-- [уточнити] фото Race For Ukraine ще не додано -->
-        <div class="photo">Фото скоро буде</div>
+        <div class="photo">Фото: Race For Ukraine</div>
         <div class="partner-body">
           <h3>Race For Ukraine</h3>
           <p>Біг — це не лише про дистанцію та фініш. Це про відчуття власного тіла, свободу руху, маленькі перемоги та задоволення від кожного кроку.</p>
