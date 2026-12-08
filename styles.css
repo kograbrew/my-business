@@ -37,12 +37,14 @@ summary::-webkit-details-marker { display: none; }
 .btn-outline-light { color: #e2e0c9; box-shadow: inset 0 0 0 2px #c0c99a; font-size: 16px; font-weight: 600; padding: 14px 22px; }
 .btn-outline-light:hover { background: rgba(192,201,154,.18); color: #e2e0c9; }
 
+/* позначка «уточнити»: прибрати, коли факт підтверджено */
+.todo { background: var(--color-accent-100); color: var(--color-accent-800); border-radius: 6px; padding: 0 .35em; font-weight: 600; }
 .eyebrow { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--color-accent-700); }
 .tag { display: inline-flex; align-items: center; border-radius: 999px; background: var(--color-accent-100); color: var(--color-accent-800); font-size: 14px; font-weight: 600; padding: 6px 14px; box-shadow: var(--shadow-sm); }
 
 /* перший екран */
 .hero { position: relative; min-height: 100svh; overflow: hidden; background: #1a3536; color: #e2e0c9; display: flex; align-items: center; padding: clamp(48px, 8vw, 120px) var(--gutter); }
-.hero-bg { position: absolute; inset: -60px; will-change: transform; background: url(assets/kogra-cover-bg.jpg) 50% 50% / cover; filter: blur(14px) saturate(1.1); }
+.hero-bg { position: absolute; inset: -60px; will-change: transform; background: url(images/kogra-cover-bg.webp) 50% 50% / cover; filter: blur(14px) saturate(1.1); }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26,53,54,.88) 0%, rgba(26,53,54,.6) 55%, rgba(34,59,36,.25) 100%); }
 .hero-grid { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(40px, 6vw, 96px); align-items: center; }
 .hero-text { display: flex; flex-direction: column; gap: 28px; }
@@ -135,6 +137,11 @@ section { scroll-margin-top: 80px; }
 /* карта */
 .map { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }
 .map-frame { width: 100%; aspect-ratio: 16 / 7; min-height: 260px; border: 0; border-radius: 40px; background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-divider); display: block; }
+.map-frame { height: auto; object-fit: cover; }
+.map-wrap { position: relative; }
+.map-wrap picture { display: block; }
+.map-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--color-text); color: var(--color-bg); font-family: var(--font-heading); font-weight: 500; font-size: clamp(15px, 1.6vw, 20px); padding: .45em 1em; border-radius: 999px; box-shadow: 0 8px 20px rgba(26,53,54,0.18); pointer-events: none; }
+.map-credit { font-size: 12px; color: var(--muted); margin-top: -6px; }
 .map-note { font-size: 16px; }
 @media (max-width: 600px) { .map-frame { aspect-ratio: 1 / 1; } }
 

@@ -4,3 +4,5 @@ screenshots/
 .playwright-mcp/
 design/
 .DS_Store
+# оригінали картинок; на сайті використовуються WebP з images/
+assets/

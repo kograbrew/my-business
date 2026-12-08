@@ -10,7 +10,7 @@ KOGRA is a kombucha producer focused on B2B wholesale (also sells retail to anyo
 
 - [brief.md](brief.md) — source of truth for facts: products, flavours, composition, prices (60 UAH/bottle, minimum 24 pcs = 1 440 UAH), delivery rules, shelf life, tasting-set terms, response hours. Check it before writing any number or claim.
 - [site-texts.md](site-texts.md) — full copy for the planned multi-block one-page site, in page order. `[уточнити]` marks items that must be confirmed before launch.
-- [index.html](index.html), [styles.css](styles.css), [script.js](script.js) — the built one-page site, plain HTML/CSS/JS with no frameworks, implementing the Claude Design mockup «KOGRA Landing v9» (local copy and spec in `design/`, git-ignored; `design/design.md` describes it). Light theme only. Blocks: hero with the offer, menu, flavours and prices with the tasting set, partnerships, FAQ, contacts with an OpenStreetMap embed of Berestyn (no address), the request form, footer. Google Fonts are the only external dependency.
+- [index.html](index.html), [styles.css](styles.css), [script.js](script.js) — the built one-page site, plain HTML/CSS/JS with no frameworks, implementing the Claude Design mockup «KOGRA Landing v9» (local copy and spec in `design/`, git-ignored; `design/design.md` describes it). Light theme only. Blocks: hero with the offer, menu, flavours and prices with the tasting set, partnerships, FAQ, contacts with a static map image of Berestyn (`images/map-berestyn.webp`, rendered from OpenStreetMap tiles, no address; static on purpose so visitors cannot zoom out to Russia), the request form, footer. Google Fonts are the only external dependency.
   - All paths must stay relative (no leading `/`): the site is served from `…github.io/my-business`, not the domain root. Preview through a local server (e.g. `python3 -m http.server` from the parent folder, then open `/my-business/`), since `file:` previews block some features.
   - The form (name, venue, type, city, phone, plus a wholesale mode with per-flavour quantities, min 24) does not send anything yet: `script.js` has a `TODO (Блок 9)` where sending goes. After a valid submit it shows a card with the phone and a «Зателефонувати» button.
   - Deliberate deviations from the mockup: the hero shows the new offer instead of «Пауза. Ковток. Насолода.»; the form heading is smaller and the mode switch stacks below 480px so nothing overflows.
@@ -45,10 +45,25 @@ It reads `OPENROUTER_API_KEY` from a local `.env` (git-ignored; never commit or 
 - Комбуча 0,33 л, три смаки: Класика, Жасмин (хіт), Каркаде. Опт 60 грн/пляшка, мінімум 24 шт (1 440 грн); роздріб 95 грн/пляшка, мінімум 6 шт, смаки можна поєднувати.
 - Дегустаційний набір: 3 пляшки (по одній кожного смаку), безкоштовно, один на заклад. У Києві привозимо самі, в інші міста доставку НП оплачує отримувач.
 - Доставка: Київ від 24 шт — своїм транспортом, безкоштовно; інші міста — Новою Поштою.
-- Бонус за перше замовлення протягом 14 днів після дегустації: +1 пляшка на кожні 12 (запасний варіант — знижка 5%).
-- Зберігання: 90 днів, у холодильнику +2…+6 °C. Відповідь на заявку: 10:00–19:00 протягом 10 хвилин.
+- Бонус тільки після дегустаційного набору: замовлення протягом 7 днів — +1 пляшка на кожні 12. Знижки 5% більше немає.
+- Зберігання: 90 днів, у холодильнику +2…+6 °C. Працюємо щодня, відповідь на заявку 10:00–19:00 протягом 10 хвилин. Доставка 1–2 дні. Оплата безготівково на ФОП.
 
 **Заборони**
 - Не вигадувати ціни, знижки, адреси й відгуки. Якщо чогось немає в brief.md — спитати мене.
 - Ключі з .env ніколи не виводити в чат чи лог і не вписувати в код.
 - Без моєї згоди нічого не відправляти на GitHub (push, PR, issues).
+
+## Сайт
+
+- Односторінковий сайт бізнесу «KOGRA»: index.html, styles.css, script.js. Звичайний HTML, CSS і JavaScript, без фреймворків і збирання.
+- Кольори й шрифти беремо тільки ті, що вже є в styles.css (змінні в `:root`). Нових не додаємо.
+  - Фон #e2e0c9, світла картка #efeedd, поверхня (заглушки фото) #d6d6b4.
+  - Текст і темні блоки #1a3536, акцент (кнопки, маркери, посилання) #223b24, акцент при наведенні #1a2e1c.
+  - Світло-оливковий (лінії, рамки, світлі кнопки, плашки) #c0c99a.
+  - Шрифти з Google Fonts: Unbounded 500/600 для заголовків, Commissioner 400/600/700 для тексту й кнопок, Cormorant Garamond 600 тільки для напису по колу логотипа.
+- Тексти українською, тон як у brief.md: на «ви», дружньо й по-діловому, коротко, без канцеляриту й пафосу.
+- Ціни, адреси й години роботи беремо тільки з brief.md, нічого не вигадуємо.
+- Усе має нормально виглядати на телефоні: перевіряти на ширині 360 px, нічого не повинно вилазити за край екрана.
+- Шляхи до файлів завжди відносні, без `/` на початку: сайт живе на `…github.io/my-business`.
+- Анімації вимикаються при «зменшити рух» (`prefers-reduced-motion: reduce`): і в CSS, і в script.js.
+- Картинки — у WebP, у папці images/, кожна до 300 КБ. Оригінали лежать в assets/ (не в git). Кожному <img> — width, height і alt; нижче першого екрана — loading="lazy".
