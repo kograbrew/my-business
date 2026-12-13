@@ -6,3 +6,19 @@ design/
 .DS_Store
 # оригінали картинок; на сайті використовуються WebP з images/
 assets/
+
+# бази й файли з даними (заявки, клієнти): ніколи не потрапляють у git
+leads.db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.csv
+*.xlsx
+*.sql
+*.log
+.env.*
+*.pem
+*.key
