@@ -361,7 +361,7 @@
         </div>
         <div class="fields">
           <label class="field"><span>Ім'я</span><input class="input" name="name" required autocomplete="name"></label>
-          <label class="field"><span>Назва закладу</span><input class="input" name="venue" required></label>
+          <label class="field"><span>Назва закладу</span><input class="input" name="venue" required autocomplete="organization" enterkeyhint="next"></label>
           <label class="field"><span>Тип закладу</span>
             <select class="input" name="type">
               <option>Бар</option><option>Кафе</option><option>Фастфуд</option><option>Баня або сауна</option><option>Спортклуб</option><option>Магазин</option><option>Інше</option>
@@ -369,7 +369,7 @@
           </label>
           <label class="field"><span>Місто</span><input class="input" name="city" required autocomplete="address-level2"></label>
         </div>
-        <label class="field"><span>Телефон</span><input class="input" name="phone" type="tel" required placeholder="097 000 00 00" autocomplete="tel"></label>
+        <label class="field"><span>Телефон</span><input class="input" name="phone" type="tel" inputmode="tel" enterkeyhint="send" required placeholder="097 000 00 00" autocomplete="tel"></label>
 
         <div class="qty" id="qty" hidden>
           <div class="qty-row"><b>Класика</b><div class="qty-ctl"><button type="button" class="btn btn-secondary btn-icon" data-k="classic" data-d="-6" aria-label="Менше">−</button><output id="q-classic">8</output><button type="button" class="btn btn-secondary btn-icon" data-k="classic" data-d="6" aria-label="Більше">+</button></div></div>
