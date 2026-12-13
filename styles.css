@@ -221,3 +221,8 @@ footer .brand { font-family: var(--font-heading); color: var(--color-text); }
   .nav-links a:not(:first-child) { display: none; }
   .nav-phone { padding-left: 12px; padding-right: 12px; }
 }
+
+/* перший екран: ціна, міста й телефон одразу */
+.hero p.hero-facts { font-size: 16px; max-width: 44ch; opacity: .9; }
+.hero-phone { color: var(--color-bg); text-decoration: none; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px; }
+.hero-phone b { margin-left: .4em; text-decoration: underline; text-underline-offset: 3px; }
