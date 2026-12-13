@@ -14,7 +14,7 @@
     var w = mode === 'wholesale', t = total(), ok = t >= 24;
     $('#sw-tasting').className = 'btn ' + (w ? 'btn-ghost' : 'btn-primary');
     $('#sw-wholesale').className = 'btn ' + (w ? 'btn-primary' : 'btn-ghost');
-    $('#form-title').textContent = w ? 'Опт по 60 грн за пляшку' : '3 пляшки для вашого закладу безкоштовно';
+    $('#form-title').textContent = w ? 'Опт по 60 грн за пляшку' : 'Три пляшки для вашого закладу безкоштовно';
     $('#form-lead').textContent = w
       ? 'Від 24 пляшок (1 440 грн), смаки можна поєднувати. Оберіть кількість нижче.'
       : 'По одній пляшці кожного смаку. Один набір на заклад, тільки для бізнесу.';
