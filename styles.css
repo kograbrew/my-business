@@ -188,7 +188,7 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
 .done p { font-size: 17px; line-height: 1.55; }
 .done .phone-big { font-family: var(--font-heading); font-size: clamp(28px, 3vw, 36px); color: var(--color-text); text-decoration: none; }
 
-footer { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter) 40px; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 14px; color: var(--muted); }
+footer { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter) 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 14px; color: var(--muted); }
 footer .brand { font-family: var(--font-heading); color: var(--color-text); }
 
 /* рух */
