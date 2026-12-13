@@ -188,8 +188,8 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
 .done p { font-size: 17px; line-height: 1.55; }
 .done .phone-big { font-family: var(--font-heading); font-size: clamp(28px, 3vw, 36px); color: var(--color-text); text-decoration: none; }
 
-footer { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter) 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 14px; color: var(--muted); }
-footer .brand { font-family: var(--font-heading); color: var(--color-text); }
+footer { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter) 40px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 28px; font-size: 14px; color: var(--muted); }
+footer .brand { font-family: var(--font-heading); color: var(--color-text); padding: 11px 0; }
 
 /* рух */
 /* картки послуг і партнерів: при наведенні піднімаються, тінь проявляється прозорістю.
@@ -236,7 +236,7 @@ footer .brand { font-family: var(--font-heading); color: var(--color-text); }
 .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .venues li { align-items: center; min-height: 44px; }
 .venues li a { display: inline-block; padding: 12px 0; }
-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+footer a { display: inline-block; padding: 11px 0; }
 
 /* дрібний текст: склад і футер 15 px */
 .flavor .comp, footer { font-size: 15px; }
