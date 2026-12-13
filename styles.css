@@ -212,3 +212,12 @@ footer .brand { font-family: var(--font-heading); color: var(--color-text); }
 @media (max-width: 480px) {
   .switch { flex-direction: column; border-radius: 28px; }
 }
+
+/* на телефоні меню в один рядок: назва, «Смаки й ціни», телефон (було 137 px, стало близько 60) */
+@media (max-width: 600px) {
+  .nav { flex-wrap: nowrap; gap: 12px; padding-top: 8px; padding-bottom: 8px; }
+  .nav-brand { font-size: 20px; }
+  .nav-links { flex-wrap: nowrap; gap: 0; font-size: 14px; justify-content: center; }
+  .nav-links a:not(:first-child) { display: none; }
+  .nav-phone { padding-left: 12px; padding-right: 12px; }
+}
