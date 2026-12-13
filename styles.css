@@ -223,6 +223,7 @@ footer .brand { font-family: var(--font-heading); color: var(--color-text); }
 }
 
 /* перший екран: ціна, міста й телефон одразу */
+.hero p.hero-for { font-size: 19px; line-height: 1.5; max-width: 34ch; font-weight: 600; color: #c0c99a; }
 .hero p.hero-facts { font-size: 16px; max-width: 44ch; opacity: .9; }
 .hero-phone { color: var(--color-bg); text-decoration: none; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px; }
 .hero-phone b { margin-left: .4em; text-decoration: underline; text-underline-offset: 3px; }
