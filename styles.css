@@ -229,3 +229,10 @@ footer .brand { font-family: var(--font-heading); color: var(--color-text); }
 
 /* картка після відправки: номер не ламається на два рядки */
 .done .phone-big { white-space: nowrap; font-size: clamp(24px, 8vw, 36px); }
+
+/* дотикові цілі не менші за 44 px */
+.btn { min-height: 44px; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.venues li { align-items: center; min-height: 44px; }
+.venues li a { display: inline-block; padding: 10px 0; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
