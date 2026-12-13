@@ -236,3 +236,6 @@ footer .brand { font-family: var(--font-heading); color: var(--color-text); }
 .venues li { align-items: center; min-height: 44px; }
 .venues li a { display: inline-block; padding: 10px 0; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* дрібний текст: склад і футер 15 px */
+.flavor .comp, footer { font-size: 15px; }
