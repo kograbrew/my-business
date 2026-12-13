@@ -22,3 +22,6 @@ leads.db
 .env.*
 *.pem
 *.key
+
+# вивантаження заявок (телефони)
+leads-export.csv

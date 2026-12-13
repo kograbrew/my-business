@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS leads (
     name       TEXT NOT NULL CHECK (length(trim(name)) > 0),
     phone      TEXT NOT NULL CHECK (length(trim(phone)) > 0),
     comment    TEXT,
+    service    TEXT,  -- яку послугу вибрав клієнт (просто текст, необов'язково)
     source     TEXT NOT NULL DEFAULT 'сайт',
     status     TEXT NOT NULL DEFAULT 'нова'
                CHECK (status IN ('нова', 'в роботі', 'готово')),
