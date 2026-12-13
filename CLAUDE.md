@@ -66,4 +66,6 @@ It reads `OPENROUTER_API_KEY` from a local `.env` (git-ignored; never commit or 
 - Усе має нормально виглядати на телефоні: перевіряти на ширині 360 px, нічого не повинно вилазити за край екрана.
 - Шляхи до файлів завжди відносні, без `/` на початку: сайт живе на `…github.io/my-business`.
 - Анімації вимикаються при «зменшити рух» (`prefers-reduced-motion: reduce`): і в CSS, і в script.js. Виняток: напис «KOGRA · EST. 2025» навколо логотипа обертається завжди — так вирішила власниця, не чіпати.
-- Картинки — у WebP, у папці images/, кожна до 300 КБ. Оригінали лежать в assets/ (не в git). Кожному <img> — width, height і alt; нижче першого екрана — loading="lazy".
+- Картинки — у WebP, у папці images/, кожна до 300 КБ. Виняток: іконки вкладки (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`) і картинка прев'ю `og-image.jpg` (1200×630) — соцмережі й браузери не читають для них WebP.
+- Виняток із відносних шляхів: `canonical`, Open Graph і JSON-LD у `<head>` мають повні адреси `https://kograbrew.github.io/my-business/…` (так вимагають соцмережі й Google). Якщо сайт переїде на свій домен — замінити їх усі.
+- SEO в `<head>` (title, description, Open Graph, JSON-LD `Organization`) має збігатися зі сторінкою й brief.md: ціни, мінімуми, телефон, години. Адреси бізнесу немає навмисно, тому в розмітці немає `address`, а тип — `Organization`, не `LocalBusiness`. Змінили факт на сторінці — міняємо й у JSON-LD. Оригінали лежать в assets/ (не в git). Кожному <img> — width, height і alt; нижче першого екрана — loading="lazy".
