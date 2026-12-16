@@ -14,10 +14,10 @@
     var w = mode === 'wholesale', t = total(), ok = t >= 24;
     $('#sw-tasting').className = 'btn ' + (w ? 'btn-ghost' : 'btn-primary');
     $('#sw-wholesale').className = 'btn ' + (w ? 'btn-primary' : 'btn-ghost');
-    $('#form-title').textContent = w ? 'Опт по 60 грн за пляшку' : 'Три пляшки для вашого закладу безкоштовно';
+    $('#form-title').textContent = w ? 'Опт по 60 грн за пляшку' : 'Шість пляшок для вашого закладу безкоштовно';
     $('#form-lead').textContent = w
       ? 'Від 24 пляшок (1 440 грн), смаки можна поєднувати. Оберіть кількість нижче.'
-      : 'По одній пляшці кожного смаку. Один набір на заклад, тільки для бізнесу.';
+      : 'По дві пляшки кожного смаку. Один набір на заклад, тільки для бізнесу.';
     submit.textContent = w ? 'Надіслати замовлення' : 'Замовити дегустаційний набір';
     $('#qty').hidden = !w;
     Object.keys(qty).forEach(function (k) { $('#q-' + k).textContent = qty[k]; });
